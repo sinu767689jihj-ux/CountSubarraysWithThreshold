@@ -1,0 +1,31 @@
+class CountSubarraysWithThreshold{
+    public static int thresholdValue(int[] nums,int k)
+    {
+        int l=0,r=0;
+        int ans=0;
+        int temp=0;
+        int threshold=6;
+        int n=nums.length;
+        for(r=0;r<n;r++)
+        {
+            temp+=nums[r];
+            if(r-l==k)
+            {
+                temp-=nums[l];
+                l++;
+            }if(r-l+1==k)
+            {
+                if(temp>=threshold)
+                {
+                    ans++;
+                }
+            }
+        }
+        return ans;
+    }
+    public static void main(String[] args)
+    {
+        int[] nums={1,2,3,1,4};
+        System.out.println(thresholdValue(nums,3));
+    }
+}
